@@ -1,8 +1,11 @@
 package tn.esprit.autoloc.repository;
 
-
 import org.springframework.data.jpa.repository.JpaRepository;
-import tn.esprit.autoloc.domaine.Agence;
+import org.springframework.stereotype.Repository;
+import tn.esprit.autoloc.domain.Agence;
 
-public interface AgenceRepository extends JpaRepository<Agence, Integer> {
+import java.util.List;
+
+@Repository
+public interface AgenceRepository extends JpaRepository<Agence,Long> {
 }

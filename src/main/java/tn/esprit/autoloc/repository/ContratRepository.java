@@ -1,8 +1,9 @@
 package tn.esprit.autoloc.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import tn.esprit.autoloc.domain.Contrat;
 
-import tn.esprit.autoloc.domaine.Contrat;
-
-public interface ContratRepository extends JpaRepository<Contrat, Integer> {
+@Repository
+public interface ContratRepository extends JpaRepository<Contrat,Long> {
 }
