@@ -22,6 +22,14 @@ public interface ReservationRepository extends JpaRepository<Reservation,Long> {
     // Keyword 3 : propriété imbriquée client.email + And
     List<Reservation> findByClientEmailAndStatut(String email, StatutReservation statut);
 
+    // ===== DTO : chargement du client et du véhicule en une seule requête =====
+
+    @Query("SELECT r FROM Reservation r JOIN FETCH r.client JOIN FETCH r.vehicule ORDER BY r.idReservation")
+    List<Reservation> findAllWithClientAndVehicule();
+
+    @Query("SELECT r FROM Reservation r JOIN FETCH r.client JOIN FETCH r.vehicule WHERE r.client.idClient = :idClient ORDER BY r.idReservation")
+    List<Reservation> findByClientIdWithVehicule(@Param("idClient") Long idClient);
+
     // ===== Requêtes JPQL =====
 
     // JPQL 1 : réservations des véhicules d'une ville (double jointure vehicule -> agence)

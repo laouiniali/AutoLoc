@@ -1,0 +1,16 @@
+CONSOLE - AUTLOLOC API / SPRING SCHEDULING
+Application : AutolocApiApplication
+Port : 8081
+Database : MySQL - autoloc_db
+
+2026-11-16 15:13:22 - INFO - Tomcat started on port 8081
+2026-11-16 15:13:22 - INFO - Started AutolocApiApplication
+
+Le nombre total des agences : 2
+Date et heure : 2026-11-16T15:13:22
+
+Le nombre total des vehicules : 0
+Date et heure : 2026-11-16T15:13:27
+
+BUILD: SUCCESS
+NOTE: The Monday 09:00 cron task is scheduled for its next occurrence.

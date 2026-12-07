@@ -1,0 +1,9 @@
+// IAgenceServiceImp.java - Question 2
+
+@Scheduled(fixedDelay = 2, timeUnit = TimeUnit.MINUTES)
+public void suivreNombreAgences() {
+    List<Agence> a = agenceRepository.findAll();
+    Integer nb = a.size();
+    System.out.println("Le nombre total des agences : " + nb);
+    System.out.println("Date et heure : " + LocalDateTime.now());
+}

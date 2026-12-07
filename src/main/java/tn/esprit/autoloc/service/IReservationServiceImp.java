@@ -3,6 +3,12 @@ package tn.esprit.autoloc.service;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Reservation;
+import tn.esprit.autoloc.dto.ReservationResponseDto;
+import tn.esprit.autoloc.mapper.ReservationMapper;
+import tn.esprit.autoloc.repository.ClientRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 import tn.esprit.autoloc.domain.StatutReservation;
 import tn.esprit.autoloc.repository.ReservationRepository;
 
@@ -12,6 +18,8 @@ import java.util.List;
 @AllArgsConstructor
 public class IReservationServiceImp implements IReservationService{
     private final ReservationRepository reservationRepository;
+    private final ClientRepository clientRepository;
+    private final ReservationMapper reservationMapper;
     @Override
     public Reservation ajouterReservation(Reservation reservation) {
         return reservationRepository.save(reservation);
@@ -68,5 +76,22 @@ public class IReservationServiceImp implements IReservationService{
     @Override
     public List<Reservation> afficherReservationsParMarque(String marque) {
         return reservationRepository.retrieveReservationsByMarque(marque);
+    }
+
+    // ===== DTO =====
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDto> consulterReservationsDto() {
+        return reservationMapper.toResponseDtoList(reservationRepository.findAllWithClientAndVehicule());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDto> consulterReservationsClientDto(Long idClient) {
+        if (!clientRepository.existsById(idClient)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Client introuvable : " + idClient);
+        }
+        return reservationMapper.toResponseDtoList(reservationRepository.findByClientIdWithVehicule(idClient));
     }
 }

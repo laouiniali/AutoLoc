@@ -1,0 +1,8 @@
+﻿
+22:53:18  === Etape: console2
+22:53:19  ATTENTE C:\xampp\htdocs\autoloc-api\docs\jpql\go_09.flag
+22:53:20  APPEL http://localhost:8081/reservation/jpql/getReservationsByMarque?marque=Peugeot -> 200
+22:53:22  ATTENTE C:\xampp\htdocs\autoloc-api\docs\jpql\shot_09.flag
+22:53:33  fenetre 60,0 1860x1080
+22:53:33  CONSOLE 09 -> C:\xampp\htdocs\autoloc-api\docs\jpql\captures\09_5_Console.png
+22:53:33  === FIN

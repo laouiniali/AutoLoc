@@ -1,0 +1,11 @@
+[
+ {"id":"01","repo":["VehiculeRepository",17],"svc":["IVehiculeServiceImp",93],"ctl":["VehiculeController",67],"path":"/vehicule/getVehiculesByStatutAndCategorie","params":{"statut":"DISPONIBLE","categorie":"SUV"}},
+ {"id":"02","repo":["VehiculeRepository",20],"svc":["IVehiculeServiceImp",98],"ctl":["VehiculeController",73],"path":"/vehicule/getVehiculesByTarifBetween","params":{"min":"80","max":"150"}},
+ {"id":"03","repo":["VehiculeRepository",23],"svc":["IVehiculeServiceImp",103],"ctl":["VehiculeController",79],"path":"/vehicule/countVehiculesByVille/{ville}","params":{"ville":"Sousse"}},
+ {"id":"04","repo":["ClientRepository",14],"svc":["IClientServiceImp",42],"ctl":["ClientController",49],"path":"/client/getClientsByNom","params":{"nom":"ben"}},
+ {"id":"05","repo":["ClientRepository",17],"svc":["IClientServiceImp",47],"ctl":["ClientController",54],"path":"/client/getClientsInscritsApres","params":{"date":"2026-09-01"}},
+ {"id":"06","repo":["ClientRepository",20],"svc":["IClientServiceImp",52],"ctl":["ClientController",59],"path":"/client/existsByEmail","params":{"email":"amine.bensalah@autoloc.tn"}},
+ {"id":"07","repo":["ReservationRepository",15],"svc":["IReservationServiceImp",42],"ctl":["ReservationController",50],"path":"/reservation/getReservationsByStatut","params":{"statut":"CONFIRMEE"}},
+ {"id":"08","repo":["ReservationRepository",18],"svc":["IReservationServiceImp",47],"ctl":["ReservationController",55],"path":"/reservation/getReservationsBetween","params":{"debut":"2026-12-01","fin":"2026-12-31"}},
+ {"id":"09","repo":["ReservationRepository",21],"svc":["IReservationServiceImp",52],"ctl":["ReservationController",61],"path":"/reservation/getReservationsByClientAndStatut","params":{"email":"amine.bensalah@autoloc.tn","statut":"CONFIRMEE"}}
+]

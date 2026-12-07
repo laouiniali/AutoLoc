@@ -1,0 +1,9 @@
+// IVehiculeServiceImp.java - Question 1
+
+@Scheduled(initialDelay = 5, fixedRate = 60, timeUnit = TimeUnit.SECONDS)
+public void actualiserEtatVehicules() {
+    List<Vehicule> v = vehiculeRepository.findAll();
+    Integer nb = v.size();
+    System.out.println("Le nombre total des vehicules : " + nb);
+    System.out.println("Date et heure : " + LocalDateTime.now());
+}

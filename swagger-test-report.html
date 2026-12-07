@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>AutoLoc — Rapport de tests Swagger</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#1d2939;font:15px Arial,sans-serif}
+main{max-width:1180px;margin:28px auto;background:#fff;border:1px solid #e1e7ef;border-radius:16px;padding:34px}
+h1{margin:0 0 8px;font-size:30px;color:#17324d}p.sub{color:#667085;margin-top:0}
+.summary{display:flex;gap:14px;margin:24px 0}.stat{flex:1;padding:18px;border-radius:12px;background:#f7fafc;border:1px solid #e4e9f0}
+.stat strong{display:block;font-size:28px;margin-bottom:4px}.green{color:#16845b}.red{color:#bd3e36}.blue{color:#2766a8}
+h2{font-size:19px;margin-top:28px;color:#17324d}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:12px 13px;text-align:left;border-bottom:1px solid #e9edf2;vertical-align:top}
+th{background:#f4f7fa;color:#475467;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+.badge{display:inline-block;padding:5px 9px;border-radius:30px;font-weight:bold;font-size:12px}
+.ok{background:#e7f6ee;color:#16734e}.err{background:#fff0ee;color:#b42318}.warn{background:#fff7e6;color:#996500}
+.note{padding:15px 17px;border-radius:10px;background:#fff8e8;border:1px solid #f1dfb2;margin:14px 0;color:#77530e}
+.foot{margin-top:28px;font-size:12px;color:#667085;border-top:1px solid #e9edf2;padding-top:16px}
+code{background:#f2f4f7;padding:2px 5px;border-radius:4px}
+</style></head>
+<body><main>
+<h1>AutoLoc — Tests des API REST avec Swagger</h1>
+<p class="sub">Rendu technique · Tous les contrôleurs · 9 novembre 2026</p>
+<div class="summary">
+<div class="stat"><strong class="green">7 / 9</strong>CRUD complet vérifié</div>
+<div class="stat"><strong class="blue">18 / 18</strong>Routes GET vérifiées · HTTP 200</div>
+<div class="stat"><strong class="green">0</strong>POST bloqué après correction des relations</div>
+</div>
+<h2>Vérification Swagger / OpenAPI</h2>
+<table><tr><th>URL</th><th>Résultat</th></tr>
+<tr><td><code>/swagger-ui/index.html</code></td><td><span class="badge ok">HTTP 200</span> Interface Swagger accessible</td></tr>
+<tr><td><code>/v3/api-docs</code></td><td><span class="badge ok">HTTP 200</span> Spécification OpenAPI accessible</td></tr></table>
+<h2>Résultats CRUD par contrôleur</h2>
+<table>
+<tr><th>Contrôleur</th><th>POST</th><th>GET par ID</th><th>PUT</th><th>DELETE</th><th>Liste GET</th><th>Bilan</th></tr>
+<tr><td>Agence</td><td>200</td><td>200</td><td>200</td><td>200</td><td>200</td><td><span class="badge ok">CRUD réussi</span></td></tr>
+<tr><td>Client</td><td>200</td><td>200</td><td>200</td><td>200</td><td>200</td><td><span class="badge ok">CRUD réussi</span></td></tr>
+<tr><td>Contrat</td><td>200</td><td>200</td><td>200</td><td>200</td><td>200</td><td><span class="badge ok">CRUD réussi</span></td></tr>
+<tr><td>Employé</td><td>200</td><td>200</td><td>200</td><td>200</td><td>200</td><td><span class="badge ok">CRUD réussi</span></td></tr>
+<tr><td>Équipement</td><td>200</td><td>200</td><td>200</td><td>200</td><td>200</td><td><span class="badge ok">CRUD réussi</span></td></tr>
+<tr><td>Véhicule</td><td>200</td><td>200</td><td>200</td><td>200</td><td>200</td><td><span class="badge ok">CRUD réussi</span></td></tr>
+<tr><td>Maintenance</td><td>200</td><td>200</td><td>200</td><td>200 (temporaire supprimé)</td><td>200</td><td><span class="badge ok">CRUD vérifié</span></td></tr>
+<tr><td>Paiement</td><td>200</td><td>Non vérifié</td><td>Non vérifié</td><td>200 (temporaire supprimé)</td><td>200</td><td><span class="badge ok">POST vérifié</span></td></tr>
+<tr><td>Réservation</td><td>200</td><td>Non vérifié</td><td>Non vérifié</td><td>200 (temporaire supprimé)</td><td>200</td><td><span class="badge ok">POST vérifié</span></td></tr>
+</table>
+<div class="note"><b>Correctifs appliqués :</b><br>
+• Maintenance : <code>@JoinColumn(name = "vehicule_id")</code> pour utiliser la clé étrangère obligatoire de la base.<br>
+• Paiement : <code>@JoinColumn(name = "contrat_id")</code> pour lier le paiement au contrat existant.<br>
+• Réservation : <code>@JoinColumn(name = "client_id")</code> et <code>@JoinColumn(name = "vehicule_id")</code> pour lier les deux parents requis.<br>
+Les POST des trois ressources ont été validés avec des parents temporaires existants. Les enregistrements temporaires ont ensuite été supprimés. Maintenance : GET et PUT également vérifiés en HTTP 200. Paiement et Réservation : GET/PUT individuels restent à vérifier séparément.
+</div>
+<h2>Nettoyage des données de test</h2>
+<p>Tous les enregistrements temporaires créés pour tester les relations Maintenance, Paiement et Réservation ont été supprimés après les tests. Les tables de test sont revenues à zéro enregistrement.</p>
+<div class="foot">Projet : AutoLoc · Spring Boot · MySQL · Swagger / OpenAPI · Résultats issus des appels HTTP exécutés localement sur <code>localhost:8080</code>. Les statuts affichés sont les résultats observés pendant cette session.</div>
+</main></body></html>

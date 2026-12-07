@@ -1,0 +1,11 @@
+// IVehiculeServiceImp.java - Question 3
+
+@Scheduled(cron = "0 0 9 * * MON")
+public void genererRapportVehicules() {
+    List<Vehicule> v = vehiculeRepository.findAll();
+    Integer nb = v.size();
+    System.out.println("===== RAPPORT DES VEHICULES =====");
+    System.out.println("Nombre total des vehicules : " + nb);
+    System.out.println("Date et heure : " + LocalDateTime.now());
+    System.out.println("=================================");
+}

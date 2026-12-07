@@ -1,0 +1,175 @@
+[
+ {
+  "id": "01",
+  "repo": [
+   "VehiculeRepository",
+   30
+  ],
+  "svc": [
+   "IVehiculeServiceImp",
+   111
+  ],
+  "ctl": [
+   "VehiculeController",
+   86
+  ],
+  "path": "/vehicule/jpql/getVehiculesByVilleAndStatut",
+  "params": {
+   "ville": "Tunis",
+   "statut": "DISPONIBLE"
+  }
+ },
+ {
+  "id": "02",
+  "repo": [
+   "VehiculeRepository",
+   34
+  ],
+  "svc": [
+   "IVehiculeServiceImp",
+   116
+  ],
+  "ctl": [
+   "VehiculeController",
+   92
+  ],
+  "path": "/vehicule/jpql/getVehiculesTarifMax",
+  "params": {
+   "max": "160"
+  }
+ },
+ {
+  "id": "03",
+  "repo": [
+   "VehiculeRepository",
+   38
+  ],
+  "svc": [
+   "IVehiculeServiceImp",
+   121
+  ],
+  "ctl": [
+   "VehiculeController",
+   97
+  ],
+  "path": "/vehicule/jpql/getVehiculesReservesParClient",
+  "params": {
+   "email": "amine.bensalah@autoloc.tn"
+  }
+ },
+ {
+  "id": "04",
+  "repo": [
+   "ClientRepository",
+   28
+  ],
+  "svc": [
+   "IClientServiceImp",
+   60
+  ],
+  "ctl": [
+   "ClientController",
+   67
+  ],
+  "path": "/client/jpql/getClientsByNomLike",
+  "params": {
+   "nom": "ben"
+  }
+ },
+ {
+  "id": "05",
+  "repo": [
+   "ClientRepository",
+   32
+  ],
+  "svc": [
+   "IClientServiceImp",
+   65
+  ],
+  "ctl": [
+   "ClientController",
+   72
+  ],
+  "path": "/client/jpql/getClientsByStatutReservation",
+  "params": {
+   "statut": "CONFIRMEE"
+  }
+ },
+ {
+  "id": "06",
+  "repo": [
+   "ClientRepository",
+   36
+  ],
+  "svc": [
+   "IClientServiceImp",
+   70
+  ],
+  "ctl": [
+   "ClientController",
+   77
+  ],
+  "path": "/client/jpql/countReservationsClient",
+  "params": {
+   "email": "amine.bensalah@autoloc.tn"
+  }
+ },
+ {
+  "id": "07",
+  "repo": [
+   "ReservationRepository",
+   28
+  ],
+  "svc": [
+   "IReservationServiceImp",
+   59
+  ],
+  "ctl": [
+   "ReservationController",
+   69
+  ],
+  "path": "/reservation/jpql/getReservationsByVilleAgence",
+  "params": {
+   "ville": "Sousse"
+  }
+ },
+ {
+  "id": "08",
+  "repo": [
+   "ReservationRepository",
+   32
+  ],
+  "svc": [
+   "IReservationServiceImp",
+   64
+  ],
+  "ctl": [
+   "ReservationController",
+   74
+  ],
+  "path": "/reservation/jpql/getReservationsPeriode",
+  "params": {
+   "debut": "2026-01-01",
+   "fin": "2027-12-31"
+  }
+ },
+ {
+  "id": "09",
+  "repo": [
+   "ReservationRepository",
+   36
+  ],
+  "svc": [
+   "IReservationServiceImp",
+   69
+  ],
+  "ctl": [
+   "ReservationController",
+   80
+  ],
+  "path": "/reservation/jpql/getReservationsByMarque",
+  "params": {
+   "marque": "Peugeot"
+  }
+ }
+]

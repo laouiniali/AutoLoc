@@ -1,0 +1,26 @@
+================= EXTRAIT DES LOGS REELS - AUT OLOC API =================
+Spring Boot 4.1.1 | Java 21 | Port 8081 | Profil dev
+
+2026-11-20 14:48:25 INFO  LoggingAspect
+>>> DEBUT : suivreNombreAgences | Parametres : []
+Le nombre total des agences : 2
+Date et heure : 2026-11-20T14:48:25.898423200
+[PERFORMANCE] suivreNombreAgences : 312 ms
+<<< FIN : suivreNombreAgences
+
+2026-11-20 14:48:30 INFO  LoggingAspect
+>>> DEBUT : actualiserEtatVehicules | Parametres : []
+Le nombre total des vehicules : 0
+Date et heure : 2026-11-20T14:48:30.578558900
+[PERFORMANCE] actualiserEtatVehicules : 9 ms
+<<< FIN : actualiserEtatVehicules
+
+2026-11-20 14:48:36 INFO  LoggingAspect
+>>> DEBUT : affecterEquipement | Parametres : [999999, 999999]
+[PERFORMANCE] affecterEquipement : 19 ms
+<<< FIN : affecterEquipement
+[EXCEPTION] Methode : affecterEquipement | Type : EntityNotFoundException
+Message : Vehicule introuvable : 999999
+
+================= FIN DE L'EXTRAIT =================
+Note : lignes reprises de la sortie de la console de l'execution reelle.

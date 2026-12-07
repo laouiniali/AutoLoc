@@ -1,0 +1,10 @@
+================= EXTRAIT DES LOGS REELS - AUT OLOC API =================
+Spring Boot 4.1.1 | Java 21 | Port 8081 | Profil dev
+
+[PERFORMANCE] affecterEquipement : 19 ms
+<<< FIN : affecterEquipement
+[EXCEPTION] Methode : affecterEquipement | Type : EntityNotFoundException
+Message : Vehicule introuvable : 999999
+
+================= FIN DE L'EXTRAIT =================
+Note : lignes reprises de la sortie de la console de l'execution reelle.

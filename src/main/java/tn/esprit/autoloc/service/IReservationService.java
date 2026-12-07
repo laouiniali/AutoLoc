@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.service;
 
 import tn.esprit.autoloc.domain.Reservation;
+import tn.esprit.autoloc.dto.ReservationResponseDto;
 import tn.esprit.autoloc.domain.StatutReservation;
 
 import java.time.LocalDate;
@@ -21,4 +22,8 @@ public interface IReservationService {
     List<Reservation> afficherReservationsParVilleAgence(String ville);
     List<Reservation> afficherReservationsPeriode(LocalDate debut, LocalDate fin);
     List<Reservation> afficherReservationsParMarque(String marque);
+
+    // ===== DTO =====
+    List<ReservationResponseDto> consulterReservationsDto();
+    List<ReservationResponseDto> consulterReservationsClientDto(Long idClient);
 }

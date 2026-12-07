@@ -1,0 +1,8 @@
+Field	Type	Null	Key	Default	Extra
+id_client	bigint(20)	NO	PRI	NULL	auto_increment
+date_inscription	date	YES		NULL	
+email	varchar(100)	YES	UNI	NULL	
+nom	varchar(50)	NO		NULL	
+num_permis	varchar(30)	YES	UNI	NULL	
+prenom	varchar(50)	NO		NULL	
+telephone	varchar(20)	YES		NULL	

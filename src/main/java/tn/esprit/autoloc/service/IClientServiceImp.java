@@ -4,6 +4,12 @@ import tn.esprit.autoloc.domain.StatutReservation;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.dto.ClientRequestDto;
+import tn.esprit.autoloc.dto.ClientResponseDto;
+import tn.esprit.autoloc.mapper.ClientMapper;
+import org.springframework.http.HttpStatus;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 import tn.esprit.autoloc.repository.ClientRepository;
 
 import java.time.LocalDate;
@@ -12,6 +18,7 @@ import java.util.List;
 @AllArgsConstructor
 public class IClientServiceImp implements IClientService{
     private final ClientRepository clientRepository;
+    private final ClientMapper clientMapper;
 
     @Override
     public Client ajouterClient(Client client) {
@@ -69,5 +76,23 @@ public class IClientServiceImp implements IClientService{
     @Override
     public long compterReservationsClient(String email) {
         return clientRepository.countReservationsClient(email);
+    }
+
+    // ===== DTO =====
+
+    @Override
+    @Transactional
+    public ClientResponseDto ajouterClientDto(ClientRequestDto dto) {
+        Client client = clientMapper.toEntity(dto);
+        client.setDateInscription(LocalDate.now());
+        return clientMapper.toResponseDto(clientRepository.save(client));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ClientResponseDto consulterClientDto(Long id) {
+        Client client = clientRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Client introuvable : " + id));
+        return clientMapper.toResponseDto(client);
     }
 }
