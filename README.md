@@ -75,3 +75,43 @@ src/main/java/tn/esprit/autoloc/
 ## Capture de l’environnement
 
 ![Environnement Java 17](docs/java-version.png)
+
+## API REST et architecture
+
+Les endpoints dédiés aux clients utilisent des DTO afin de ne pas exposer directement
+les entités JPA dans le contrat HTTP.
+
+| Méthode | Endpoint | Description | Réponse |
+|---|---|---|---|
+| GET | `/api/clients` | Lister les clients | 200 |
+| GET | `/api/clients/{id}` | Consulter un client | 200 / 404 |
+| POST | `/api/clients` | Créer un client | 201 / 400 / 409 |
+| PUT | `/api/clients/{id}` | Modifier un client existant | 200 / 400 / 404 / 409 |
+| DELETE | `/api/clients/{id}` | Supprimer un client | 204 / 404 |
+
+### Organisation du code
+
+- `controller` : endpoints REST et codes HTTP.
+- `dto` : objets de requête et de réponse validés.
+- `mapper` : conversion entre DTO et entités.
+- `service` : règles métier et transactions.
+- `repository` : accès aux données avec Spring Data JPA.
+- `exception` : gestion centralisée des erreurs HTTP.
+
+### Validation et erreurs
+
+Les requêtes de création et de modification des clients utilisent Jakarta Validation
+avec `@Valid`, `@NotBlank`, `@Email` et `@Size`.
+Les erreurs sont retournées avec un statut HTTP cohérent :
+- 400 pour une requête invalide ;
+- 404 lorsqu'un client n'existe pas ;
+- 409 lorsqu'une contrainte d'unicité ou d'intégrité est violée.
+
+### Vérification locale
+
+```powershell
+.\mvnw.cmd clean verify
+```
+
+Le workflow GitHub Actions `Java CI` exécute également `clean verify` avec Java 17
+à chaque push sur les branches suivies et lors des pull requests.
